@@ -1,5 +1,5 @@
 import L from 'leaflet'
-import places from './places.json'
+import { AlbersWMS } from './AlbersWMS'
 
 // The sandwich, bottom to top. The raster pane is multiplied onto the hillshade (see
 // MapView.vue), so terrain stays visible through the data.
@@ -17,24 +17,24 @@ const ROADS_URL =
   'https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer/9/query'
 
 export function hillshadeLayer() {
-  return L.tileLayer.wms(HILLSHADE_URL, {
+  return new AlbersWMS(HILLSHADE_URL, {
     pane: 'hillshade',
     version: '1.3.0',
     layers: '3DEPElevation:Hillshade Multidirectional',
     // PNG, because areas without elevation data (open ocean) come back black in JPEG.
     format: 'image/png',
     transparent: true,
-    // On high-density screens Leaflet halves the tile and keeps its pixels.
+    // Asks for twice the pixels on high-density screens.
     detectRetina: true,
-    tileSize: L.Browser.retina ? 1024 : 512,
+    tileSize: 512,
     attribution:
-      'Terrain, roads, names: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>',
+      'Terrain, roads: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>',
   })
 }
 
 // `raster` is an entry from rasters.js.
 export function rasterLayer(raster) {
-  return L.tileLayer.wms(RASDAMAN_URL, {
+  return new AlbersWMS(RASDAMAN_URL, {
     pane: 'raster',
     version: '1.3.0',
     layers: raster.wmsLayer,
@@ -76,23 +76,4 @@ export async function roadsLayer() {
       }),
     })
   return L.layerGroup([lines('casing'), lines('line')])
-}
-
-export function placesLayer(zoom) {
-  return L.layerGroup(
-    places
-      .filter((place) => place.minZoom <= zoom)
-      .map((place) =>
-        L.marker([place.lat, place.lng], {
-          pane: 'places',
-          interactive: false,
-          keyboard: false,
-          icon: L.divIcon({
-            className: `place place-rank-${Math.min(place.minZoom, 3)}`,
-            html: `<span>${place.name}</span>`,
-            iconSize: [0, 0],
-          }),
-        }),
-      ),
-  )
 }

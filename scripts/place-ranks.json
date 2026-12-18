@@ -1,0 +1,38 @@
+{
+  "0": [
+    "Fairbanks, Alaska", "Anchorage, Alaska", "Juneau, Alaska", "Nome, Alaska", "Utqiaġvik, Alaska",
+    "Whitehorse, Yukon", "Yellowknife, Northwest Territories", "Vancouver, British Columbia",
+    "Edmonton, Alberta", "Calgary, Alberta", "Winnipeg, Manitoba"
+  ],
+  "1": [
+    "Bethel, Alaska", "Kotzebue, Alaska", "Kodiak, Alaska", "Ketchikan, Alaska",
+    "Dawson City, Yukon", "Inuvik, Northwest Territories", "Victoria, British Columbia",
+    "Prince George, British Columbia", "Prince Rupert, British Columbia", "Fort Nelson, British Columbia",
+    "Fort McMurray, Alberta", "Regina, Saskatchewan", "Saskatoon, Saskatchewan", "Churchill, Manitoba",
+    "Thompson, Manitoba"
+  ],
+  "2": [
+    "Fort Yukon, Alaska", "Tok, Alaska", "Valdez, Alaska", "Galena, Alaska", "McGrath, Alaska", "Sitka, Alaska",
+    "Dillingham, Alaska", "Unalaska, Alaska", "Glennallen, Alaska", "Talkeetna, Alaska", "Homer, Alaska",
+    "Deadhorse, Alaska",
+    "Old Crow, Yukon", "Mayo, Yukon", "Carmacks, Yukon", "Ross River, Yukon", "Watson Lake, Yukon",
+    "Haines Junction, Yukon", "Beaver Creek, Yukon", "Teslin, Yukon",
+    "Tuktoyaktuk, Northwest Territories", "Norman Wells, Northwest Territories",
+    "Fort Simpson, Northwest Territories", "Hay River, Northwest Territories", "Fort Smith, Northwest Territories",
+    "Fort Good Hope, Northwest Territories",
+    "Atlin, British Columbia", "Dease Lake, British Columbia", "Smithers, British Columbia",
+    "Fort St. John, British Columbia", "Williams Lake, British Columbia", "Kamloops, British Columbia",
+    "Kelowna, British Columbia",
+    "Grande Prairie, Alberta", "High Level, Alberta", "Red Deer, Alberta", "Lethbridge, Alberta",
+    "Medicine Hat, Alberta", "Jasper, Alberta",
+    "Prince Albert, Saskatchewan", "La Ronge, Saskatchewan", "Swift Current, Saskatchewan",
+    "Brandon, Manitoba", "The Pas, Manitoba"
+  ],
+  "3": [
+    "Nenana, Alaska", "Delta Junction, Alaska", "Healy, Alaska", "North Pole, Alaska", "Cantwell, Alaska",
+    "Circle, Alaska", "Central, Alaska", "Eagle, Alaska", "Manley Hot Springs, Alaska", "Tanana, Alaska",
+    "Minto, Alaska", "Livengood, Alaska", "Rampart, Alaska", "Bettles, Alaska", "Stevens Village, Alaska",
+    "Chicken, Alaska", "Paxson, Alaska", "Seward, Alaska", "Palmer, Alaska", "Cordova, Alaska", "Huslia, Alaska",
+    "Ruby, Alaska", "Beaver, Alaska", "Chalkyitsik, Alaska", "Kenai, Alaska", "Denali Park, Alaska"
+  ]
+}

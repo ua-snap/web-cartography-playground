@@ -9,7 +9,7 @@ Top to bottom, drawn in Alaska Albers (EPSG:3338):
 
 | Layer | Source |
 |---|---|
-| Place names | `src/map/places.json`: names and coordinates from USGS Geographic Names, with a hand-picked `minZoom` for each |
+| Place names | SNAP's community list for Alaska and western Canada, trimmed into `src/map/places.json` |
 | Roads | USGS National Map transportation service, fetched as GeoJSON |
 | Climate raster | WMS from SNAP's Rasdaman server, multiplied onto the hillshade |
 | Hillshade | WMS from the USGS 3D Elevation Program |
@@ -34,3 +34,10 @@ npm run dev
 ```
 
 Then open http://localhost:5173.
+
+## Place names
+
+`npm run update-places` refreshes `src/map/places.json` from
+https://earthmaps.io/places/communities. The list says nothing about a place's size, so
+`scripts/place-ranks.json` names the towns that appear first; edit it and rerun the
+script to change them. `src/map/placeLabels.js` fits in the rest wherever there's room.

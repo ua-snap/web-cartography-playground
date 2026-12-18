@@ -6,10 +6,10 @@ import {
   MINOR_ROADS_ZOOM,
   PANES,
   hillshadeLayer,
-  placesLayer,
   rasterLayer,
   roadsLayer,
 } from '../map/layers'
+import { PlacesLayer } from '../map/PlacesLayer'
 
 const props = defineProps({
   center: { type: Array, required: true },
@@ -21,61 +21,59 @@ const props = defineProps({
 // 'loading' | 'ready' | 'failed', keyed by layer name
 const status = defineModel('status', { type: Object, required: true })
 
-const RETRY_DELAY = 1500 // ms
+const RETRY_DELAYS = [1000, 3000, 8000] // ms
 
 const container = useTemplateRef('container')
 
 // Kept out of Vue's reactivity on purpose: proxying Leaflet objects breaks them.
 let map
 let rasterTiles
-let places
 
 function setStatus(name, value) {
   status.value = { ...status.value, [name]: value }
 }
 
 // Reports a tile layer's status. The map services sometimes drop a tile with a
-// gateway error, so each tile gets one retry before it counts as failed.
+// gateway error, so each tile gets a few retries before it counts as failed.
+//
+// This counts tiles itself because Leaflet's own `isLoading()` can stay true for good
+// when someone zooms away and back before the tiles arrive.
 function track(name, layer) {
-  const retrying = new Set()
+  const pending = new Set()
   const failed = new Set()
   const update = () => {
-    if (layer.isLoading() || retrying.size) setStatus(name, 'loading')
+    if (pending.size) setStatus(name, 'loading')
     else setStatus(name, failed.size ? 'failed' : 'ready')
   }
-  const forget = ({ tile }) => {
-    retrying.delete(tile)
-    failed.delete(tile)
-  }
 
-  layer.on('tileerror', (event) => {
-    const { tile } = event
-    const { src } = tile
-    if (tile.dataset.retried) {
-      forget(event)
-      failed.add(tile)
-      update()
-      return
-    }
-    tile.dataset.retried = 'true'
-    retrying.add(tile)
-    setTimeout(() => {
-      if (retrying.has(tile)) tile.src = src
-    }, RETRY_DELAY)
-  })
-  layer.on('tileload tileunload', (event) => {
-    forget(event)
+  layer.on('tileloadstart', ({ tile }) => {
+    pending.add(tile)
     update()
   })
-  layer.on('loading load', update)
+  layer.on('tileerror', ({ tile }) => {
+    const { src } = tile
+    const retries = Number(tile.dataset.retries ?? 0)
+    if (retries < RETRY_DELAYS.length) {
+      tile.dataset.retries = retries + 1
+      setTimeout(() => {
+        if (pending.has(tile)) tile.src = src
+      }, RETRY_DELAYS[retries])
+      return
+    }
+    pending.delete(tile)
+    failed.add(tile)
+    update()
+  })
+  layer.on('tileload tileunload tileabort', ({ tile }) => {
+    pending.delete(tile)
+    failed.delete(tile)
+    update()
+  })
   return layer
 }
 
 function onZoom() {
-  const zoom = map.getZoom()
-  places?.remove()
-  places = placesLayer(zoom).addTo(map)
-  container.value.classList.toggle('show-minor-roads', zoom >= MINOR_ROADS_ZOOM)
+  container.value.classList.toggle('show-minor-roads', map.getZoom() >= MINOR_ROADS_ZOOM)
 }
 
 async function addRoads() {
@@ -105,6 +103,7 @@ onMounted(() => {
   track('terrain', hillshadeLayer()).addTo(map)
   rasterTiles = track('ground temperature', rasterLayer(props.raster))
   rasterTiles.setOpacity(props.opacity).addTo(map)
+  new PlacesLayer().addTo(map)
   addRoads()
   onZoom()
   map.on('zoomend', onZoom)
@@ -172,8 +171,12 @@ onBeforeUnmount(() => {
   stroke-width: 0.9px;
 }
 
+/* Sizes and weights must match STYLES in placeLabels.js, which measures the text. */
 .place {
   color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
 }
 .place::before {
@@ -188,28 +191,49 @@ onBeforeUnmount(() => {
 }
 .place span {
   position: absolute;
-  left: 7px;
-  translate: 0 -50%;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
   /* Halo, drawn behind the letters so it doesn't eat into them. */
   -webkit-text-stroke: 3px rgb(255 255 255 / 0.85);
   paint-order: stroke fill;
 }
-.place-rank-0 span {
+.place-right span {
+  left: 7px;
+  translate: 0 -50%;
+}
+.place-left span {
+  right: 7px;
+  translate: 0 -50%;
+}
+.place-top span {
+  bottom: 7px;
+  translate: -50% 0;
+}
+.place-bottom span {
+  top: 7px;
+  translate: -50% 0;
+}
+
+.place-major {
   font-size: 17px;
   font-weight: 700;
 }
-.place-rank-0::before {
+.place-major::before {
   width: 7px;
   height: 7px;
   background: var(--ink);
   border-color: #fff;
 }
-.place-rank-1 span,
-.place-rank-2 span {
+.place-town {
   font-size: 14px;
   font-weight: 600;
+}
+.place-minor {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 400;
+}
+.place-minor::before {
+  width: 3px;
+  height: 3px;
+  border-color: var(--ink-soft);
 }
 </style>
