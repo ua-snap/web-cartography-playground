@@ -2,10 +2,11 @@
 import { ref } from 'vue'
 import LegendPanel from './components/LegendPanel.vue'
 import MapView from './components/MapView.vue'
-import { PERMAFROST } from './map/rasters'
+import { MAX_TEMPERATURE } from './map/rasters'
 
 const FAIRBANKS = [64.8378, -147.7164]
 
+const raster = MAX_TEMPERATURE
 const opacity = ref(0.85)
 const status = ref({})
 </script>
@@ -17,10 +18,10 @@ const status = ref({})
       v-model:status="status"
       :center="FAIRBANKS"
       :zoom="3"
-      :raster="PERMAFROST"
+      :raster="raster"
       :opacity="opacity"
     />
-    <LegendPanel v-model:opacity="opacity" :raster="PERMAFROST" :status="status" />
+    <LegendPanel v-model:opacity="opacity" :raster="raster" :status="status" />
   </main>
 </template>
 

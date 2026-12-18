@@ -23,6 +23,11 @@ Raster definitions (WMS layer, style, model, scenario, legend) are in
 `src/map/rasters.js`. The colors are set by the style on the server; the legend copies
 them.
 
+The map shows `MAX_TEMPERATURE`, an experimental coverage from the
+[cmip6_prebaked_thresholds](https://github.com/ua-snap/ardac/tree/cmip6_prebaked_thresholds)
+branch of ARDAC. To show another raster, such as `PERMAFROST`, change `raster` in
+`src/App.vue`.
+
 ## Run locally
 
 Needs Node 20.19+ or 22.12+ (`.nvmrc` selects 24).

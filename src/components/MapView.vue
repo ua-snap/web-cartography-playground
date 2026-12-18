@@ -101,7 +101,7 @@ onMounted(() => {
   }
 
   track('terrain', hillshadeLayer()).addTo(map)
-  rasterTiles = track('ground temperature', rasterLayer(props.raster))
+  rasterTiles = track(props.raster.name, rasterLayer(props.raster))
   rasterTiles.setOpacity(props.opacity).addTo(map)
   new PlacesLayer().addTo(map)
   addRoads()
@@ -138,6 +138,12 @@ onBeforeUnmount(() => {
   .map .leaflet-bottom.leaflet-left {
     bottom: 36px;
   }
+}
+
+/* Hillshade tiles are empty where USGS has no elevation data, mostly open ocean. Filling
+   those areas like flat ground keeps the edge from showing through the raster. */
+.leaflet-hillshade-pane img {
+  background: #f2f2f2;
 }
 
 .leaflet-raster-pane {

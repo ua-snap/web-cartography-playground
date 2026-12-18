@@ -12,7 +12,15 @@ const percent = computed({
   set: (value) => (opacity.value = value / 100),
 })
 
-const zeroIndex = computed(() => props.raster.classes.findIndex((c) => c.from === 0))
+// Some rasters have a break worth marking, such as freezing.
+const divide = computed(() => props.raster.divide)
+const divideIndex = computed(() =>
+  props.raster.classes.findIndex((c) => c.from === divide.value?.at),
+)
+// The unit goes on one tick only: the marked break if there is one, else the last.
+const unitIndex = computed(() =>
+  divide.value ? divideIndex.value : props.raster.classes.length - 1,
+)
 
 const formatDegrees = (value) => String(value).replace('-', '−')
 
@@ -33,10 +41,14 @@ const message = computed(() => {
     <h1 id="raster-title">{{ raster.title }}</h1>
     <p class="description">{{ raster.description }}</p>
 
-    <div class="legend" :style="{ '--classes': raster.classes.length, '--zero': zeroIndex }">
-      <div class="sides">
-        <span>Below freezing</span>
-        <span>Above freezing</span>
+    <div
+      class="legend"
+      :class="{ divided: divide }"
+      :style="{ '--classes': raster.classes.length, '--divide': divideIndex }"
+    >
+      <div v-if="divide" class="sides">
+        <span>{{ divide.below }}</span>
+        <span>{{ divide.above }}</span>
       </div>
       <div class="swatches" aria-hidden="true">
         <span v-for="c in raster.classes" :key="c.color">
@@ -47,10 +59,10 @@ const message = computed(() => {
         <li
           v-for="(c, i) in raster.classes.slice(1)"
           :key="c.from"
-          :class="{ zero: c.from === 0 }"
+          :class="{ marked: divide && i + 1 === divideIndex }"
           :style="{ '--i': i + 1 }"
         >
-          {{ formatDegrees(c.from) }}{{ c.from === 0 ? ` ${raster.unit}` : '' }}
+          {{ formatDegrees(c.from) }}{{ i + 1 === unitIndex ? ` ${raster.unit}` : '' }}
         </li>
       </ol>
     </div>
@@ -96,7 +108,7 @@ h1 {
 
 .sides {
   display: grid;
-  grid-template-columns: calc(100% * var(--zero) / var(--classes)) 1fr;
+  grid-template-columns: calc(100% * var(--divide) / var(--classes)) 1fr;
   margin-bottom: 4px;
   font-size: 13px;
   font-weight: 600;
@@ -115,13 +127,13 @@ h1 {
   display: block;
   height: 18px;
 }
-/* Freezing point: runs from the side labels down through the bar. */
-.swatches::after {
+/* The marked break: runs from the side labels down through the bar. */
+.divided .swatches::after {
   content: '';
   position: absolute;
   top: -24px;
   bottom: -5px;
-  left: calc(100% * var(--zero) / var(--classes));
+  left: calc(100% * var(--divide) / var(--classes));
   width: 2px;
   translate: -50% 0;
   background: var(--ink);
@@ -142,7 +154,7 @@ h1 {
   translate: -50% 0;
   white-space: nowrap;
 }
-.ticks .zero {
+.ticks .marked {
   font-weight: 700;
 }
 
