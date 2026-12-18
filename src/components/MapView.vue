@@ -128,16 +128,13 @@ onBeforeUnmount(() => {
 <!-- Not scoped: Leaflet creates these elements, so Vue can't tag them. -->
 <style>
 .map {
-  height: 100%;
   background: #f2f2f2; /* flat ground in the hillshade */
   font-family: var(--font);
 }
 
-/* The credits wrap onto two lines on narrow screens; keep the scale bar above them. */
-@media (max-width: 640px) {
-  .map .leaflet-bottom.leaflet-left {
-    bottom: 36px;
-  }
+/* The credits wrap onto two lines at this width; keep the scale bar above them. */
+.map .leaflet-bottom.leaflet-left {
+  bottom: 36px;
 }
 
 /* Hillshade tiles are empty where USGS has no elevation data, mostly open ocean. Filling

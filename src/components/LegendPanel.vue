@@ -38,57 +38,55 @@ const message = computed(() => {
 
 <template>
   <section class="panel" aria-labelledby="raster-title">
-    <h1 id="raster-title">{{ raster.title }}</h1>
-    <p class="description">{{ raster.description }}</p>
-
-    <div
-      class="legend"
-      :class="{ divided: divide }"
-      :style="{ '--classes': raster.classes.length, '--divide': divideIndex }"
-    >
-      <div v-if="divide" class="sides">
-        <span>{{ divide.below }}</span>
-        <span>{{ divide.above }}</span>
-      </div>
-      <div class="swatches" aria-hidden="true">
-        <span v-for="c in raster.classes" :key="c.color">
-          <i :style="{ background: c.color, opacity }"></i>
-        </span>
-      </div>
-      <ol class="ticks" :aria-label="`Class breaks in ${raster.unit}`">
-        <li
-          v-for="(c, i) in raster.classes.slice(1)"
-          :key="c.from"
-          :class="{ marked: divide && i + 1 === divideIndex }"
-          :style="{ '--i': i + 1 }"
-        >
-          {{ formatDegrees(c.from) }}{{ i + 1 === unitIndex ? ` ${raster.unit}` : '' }}
-        </li>
-      </ol>
+    <div>
+      <h1 id="raster-title">{{ raster.title }}</h1>
+      <p class="description">{{ raster.description }}</p>
     </div>
 
-    <label class="opacity">
-      <span>Opacity</span>
-      <input v-model.number="percent" type="range" min="0" max="100" step="5" />
-      <output>{{ percent }}%</output>
-    </label>
+    <div>
+      <div
+        class="legend"
+        :class="{ divided: divide }"
+        :style="{ '--classes': raster.classes.length, '--divide': divideIndex }"
+      >
+        <div v-if="divide" class="sides">
+          <span>{{ divide.below }}</span>
+          <span>{{ divide.above }}</span>
+        </div>
+        <div class="swatches" aria-hidden="true">
+          <span v-for="c in raster.classes" :key="c.color">
+            <i :style="{ background: c.color, opacity }"></i>
+          </span>
+        </div>
+        <ol class="ticks" :aria-label="`Class breaks in ${raster.unit}`">
+          <li
+            v-for="(c, i) in raster.classes.slice(1)"
+            :key="c.from"
+            :class="{ marked: divide && i + 1 === divideIndex }"
+            :style="{ '--i': i + 1 }"
+          >
+            {{ formatDegrees(c.from) }}{{ i + 1 === unitIndex ? ` ${raster.unit}` : '' }}
+          </li>
+        </ol>
+      </div>
 
-    <p class="status" role="status">{{ message }}</p>
+      <!-- The flattened map's opacity is baked into the image. -->
+      <label class="opacity">
+        <span>Opacity (interactive map)</span>
+        <input v-model.number="percent" type="range" min="0" max="100" step="5" />
+        <output>{{ percent }}%</output>
+      </label>
+
+      <p class="status" role="status">{{ message }}</p>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .panel {
-  position: absolute;
-  z-index: 1000;
-  top: 12px;
-  right: 12px;
-  box-sizing: border-box;
-  width: 336px;
-  padding: 16px 18px 12px;
-  background: #fff;
-  border-top: 3px solid var(--ink);
-  box-shadow: 0 1px 5px rgb(0 0 0 / 0.3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
   color: var(--ink);
   font-size: 15px;
   line-height: 1.4;
@@ -96,13 +94,13 @@ const message = computed(() => {
 
 h1 {
   margin: 0 0 4px;
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .description {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: var(--ink-soft);
 }
 
@@ -179,29 +177,17 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Always takes up its line, so the maps below don't move. */
 .status {
-  margin: 6px 0 0;
+  min-height: 1.4em;
+  margin: 2px 0 0;
   color: var(--ink-soft);
   font-size: 13px;
 }
 
-.status:empty {
-  margin: 0;
-}
-
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .panel {
-    position: static;
-    width: 100%;
-    padding: 12px 16px 6px;
-  }
-  /* Always reserve the line, so the map above doesn't change height. */
-  .status {
-    min-height: 1.4em;
-  }
-  .description {
-    margin-bottom: 10px;
-    font-size: 14px;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

@@ -1,12 +1,13 @@
 import L from 'leaflet'
 import places from './places.json'
 import { createPlaceLabels, loadLabelFonts } from './placeLabels'
+import { PLACES_CREDIT } from './sources'
 
 // Place names, drawn only where they're in view.
 export const PlacesLayer = L.Layer.extend({
   options: {
     pane: 'places',
-    attribution: 'Places: <a href="https://earthmaps.io/places/communities">SNAP</a>',
+    attribution: PLACES_CREDIT,
   },
 
   onAdd(map) {
