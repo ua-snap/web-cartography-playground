@@ -1,0 +1,25 @@
+{
+  "name": "cartography",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "leaflet": "^1.9.4",
+    "proj4": "^2.23.0",
+    "proj4leaflet": "^1.0.2",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.4"
+  }
+}

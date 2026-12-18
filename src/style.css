@@ -1,0 +1,20 @@
+:root {
+  --font: 'Source Sans 3 Variable', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #2b2a26;
+  --ink-soft: #5c5a52;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+}
+
+.leaflet-container {
+  font-family: var(--font);
+}
