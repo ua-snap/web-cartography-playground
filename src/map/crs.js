@@ -2,8 +2,8 @@ import L from 'leaflet'
 import 'proj4leaflet'
 
 // Alaska Albers. The climate rasters are stored in this projection, so asking for it
-// means nobody has to warp them: Rasdaman's on-the-fly Web Mercator output is off by
-// several kilometers at statewide and regional zooms.
+// means nobody has to warp them: Rasdaman rotates these coverages the wrong way when
+// it reprojects them (see scripts/render-maps.js).
 //
 // Origin and resolutions (meters per pixel) match ARDAC Explorer's Alaska maps, plus two
 // closer zooms so that place names in crowded areas have room.

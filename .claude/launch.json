@@ -4,8 +4,17 @@
     {
       "name": "dev",
       "runtimeExecutable": "zsh",
-      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run dev"],
+      "runtimeArgs": [
+        "-c",
+        "source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run dev"
+      ],
       "port": 5173
+    },
+    {
+      "name": "geoserver",
+      "runtimeExecutable": "geoserver/start.sh",
+      "runtimeArgs": [],
+      "port": 8085
     }
   ]
 }

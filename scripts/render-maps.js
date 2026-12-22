@@ -10,9 +10,10 @@ const OUTPUT = new URL('../public/maps/', import.meta.url)
 const PIXEL_RATIO = 2
 const QUALITY = 85
 
-// Zeus's Web Mercator output is distorted, and more so for larger areas: a single request
-// 160 km across is visibly rotated. Small pieces stitched together land within about half
-// of a 4 km grid cell.
+// Rasdaman's project() assumes X comes before Y in storage. Ours has Y first, so the grid is
+// warped as if transposed, and comes out rotated by twice the local tilt of Alaska Albers.
+// Small pieces stitched together keep each one's error to about half of a 4 km grid cell.
+// Coverages stored with X first come out right and wouldn't need this.
 const RASTER_PIECE = 16_000 // meters on the ground
 const PARALLEL_REQUESTS = 6
 // USGS in particular can return gateway errors for several seconds at a time.

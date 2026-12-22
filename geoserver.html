@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maps from GeoServer</title>
+  </head>
+  <body>
+    <header>
+      <h1>Maps from GeoServer</h1>
+      <form>
+        <label>Place <select name="place"></select></label>
+        <label>Latitude <input name="lat" type="number" step="any" min="55" max="72" required /></label>
+        <label>Longitude <input name="lng" type="number" step="any" min="-176" max="-129" required /></label>
+        <button>Draw</button>
+      </form>
+      <p role="status"></p>
+    </header>
+    <main></main>
+    <footer>
+      Temperature: <a href="https://uaf-snap.org/">SNAP</a> / Alaska CASC (experimental). Terrain,
+      roads:
+      <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map"
+        >USGS The National Map</a
+      >. Places: <a href="https://earthmaps.io/places/communities">SNAP</a>.
+    </footer>
+    <script type="module" src="/geoserver/demo.js"></script>
+  </body>
+</html>
