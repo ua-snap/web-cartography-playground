@@ -72,8 +72,14 @@ followed by a column for each scenario. Maps are 60 miles across; change `MILES_
 much closer.
 
 GeoServer asks zeus for the climate raster in Alaska Albers, warps it to Web Mercator itself
-(so Rasdaman's reprojection bug doesn't apply), multiplies the hillshade over it and draws
-the roads and names on top. The climate data stays in zeus.
+(so Rasdaman's reprojection bug doesn't apply), multiplies the hillshade over it, covers the
+sea and draws the roads and names on top. The climate data stays in zeus.
+
+Water hides the climate data under it. It's gray because blue means cool on these maps. The
+shorelines, lakes and rivers come from the USGS National Hydrography Dataset, with Natural
+Earth for open sea and other countries. Lakes smaller than 1 km² and rivers too narrow to
+have two mapped banks are left out. King Island is missing from the USGS data, so only its
+name shows.
 
 ```bash
 npm run geoserver
@@ -85,7 +91,8 @@ To set it up from scratch (Java 17 or 21):
 
 1. Unzip [GeoServer 3.0.3](https://geoserver.org/release/stable/) ("platform independent
    binary") into `.geoserver/app`.
-2. Run `python geoserver/prepare-data.py` for the hillshade, roads, places and font.
+2. Run `python geoserver/prepare-data.py` for the hillshade, water, roads, places
+   and font. If USGS stops answering, run it again: water downloads pick up where they left off.
 3. Start GeoServer, then run `npm run geoserver:setup`. Run this again after changing a
    style or `geoserver/slices.js`.
 

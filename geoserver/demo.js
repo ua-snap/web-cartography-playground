@@ -30,13 +30,13 @@ function bounds(lat, lng) {
 }
 
 // One finished map per request. Layers are drawn in order: zeus's raster first, then the
-// hillshade multiplied over it, then roads and names.
+// hillshade multiplied over it, then water covering both, then roads and names.
 function mapUrl(slice, lat, lng) {
   return `${GEOSERVER}?${new URLSearchParams({
     service: 'WMS',
     version: '1.1.1',
     request: 'GetMap',
-    layers: `${slice.name},hillshade,roads,places`,
+    layers: `${slice.name},hillshade,water,roads,places`,
     styles: '',
     srs: 'EPSG:3857',
     bbox: bounds(lat, lng).join(','),

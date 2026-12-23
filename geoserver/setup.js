@@ -90,14 +90,14 @@ async function publishBasemap() {
     `${workspace}/datastores`,
     `<dataStore><name>base</name><connectionParameters><entry key="dbtype">geopkg</entry><entry key="database">file://${HOME}data/base.gpkg</entry></connectionParameters></dataStore>`,
   )
-  for (const layer of ['roads', 'places']) {
+  for (const layer of ['water', 'roads', 'places']) {
     await rest(
       'POST',
       `${workspace}/datastores/base/featuretypes`,
       `<featureType><name>${layer}</name><srs>EPSG:3338</srs></featureType>`,
     )
   }
-  for (const layer of ['hillshade', 'roads', 'places']) {
+  for (const layer of ['hillshade', 'water', 'roads', 'places']) {
     const sld = await readFile(new URL(`styles/${layer}.sld`, import.meta.url))
     await rest('POST', `${workspace}/styles?name=${layer}`, sld, {
       type: 'application/vnd.ogc.sld+xml',
