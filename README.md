@@ -1,4 +1,4 @@
-# Cartography
+# Web cartography playground
 
 Vue 3 + Leaflet experiment: climate model rasters layered between USGS National Map
 context layers.
@@ -110,3 +110,8 @@ What to know before doing this in production:
   care of this when other layers are drawn on top, but not when a raster is requested alone.
 - **GeoServer's scale bar is wrong here.** It ignores both the Web Mercator stretch and the
   doubled resolution, so it isn't used.
+
+## License
+
+The code is [MIT licensed](LICENSE). The map data comes from the sources above and has its own
+terms.
