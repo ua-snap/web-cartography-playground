@@ -15,6 +15,9 @@
             </Stroke>
           </LineSymbolizer>
         </Rule>
+        <!-- Starts a new group, so that roads and names never blend with the water. -->
+        <VendorOption name="composite-base">true</VendorOption>
+        <VendorOption name="composite">source-over</VendorOption>
       </FeatureTypeStyle>
       <FeatureTypeStyle>
         <Rule>

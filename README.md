@@ -72,14 +72,17 @@ followed by a column for each scenario. Maps are 60 miles across; change `MILES_
 much closer.
 
 GeoServer asks zeus for the climate raster in Alaska Albers, warps it to Web Mercator itself
-(so Rasdaman's reprojection bug doesn't apply), multiplies the hillshade over it, covers the
-sea and draws the roads and names on top. The climate data stays in zeus.
+(so Rasdaman's reprojection bug doesn't apply), multiplies the hillshade over it, then draws
+the water, roads and names on top. The climate data stays in zeus.
 
-Water hides the climate data under it. It's gray because blue means cool on these maps. The
-shorelines, lakes and rivers come from the USGS National Hydrography Dataset, with Natural
-Earth for open sea and other countries. Lakes smaller than 1 km² and rivers too narrow to
-have two mapped banks are left out. King Island is missing from the USGS data, so only its
-name shows.
+The sea is solid, and the climate data shows through lakes and rivers at half strength. That
+changes the colors, so under water they don't match a legend exactly. Water is gray because
+blue means cool on these maps. The shorelines, lakes and rivers come from the USGS National
+Hydrography Dataset, with Natural Earth for open sea and other countries. Lakes smaller than 1
+km² and rivers too narrow to have two mapped banks are left out. King Island is missing from
+the USGS data, so only its name shows. USGS counts rivers as sea as far up as the tide goes
+(past Bethel on the Kuskokwim), so arms of the sea less than 2 km wide that lead to a river
+count as river here.
 
 ```bash
 npm run geoserver

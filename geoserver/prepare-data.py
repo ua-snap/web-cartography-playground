@@ -211,18 +211,36 @@ def ocean():
     # Natural Earth lacks many small islands, so it mustn't cover the ones USGS maps.
     beyond = shapely.union_all([world.difference(shores), offshore, around_island])
     beyond = beyond.difference(shapely.union_all([islands, island]))
-    sea = shapely.union_all([sea, *holes[is_sliver], beyond]).intersection(area)
+    # Apart from the island's lagoons, small pieces are bits of Natural Earth's inlets that lie
+    # across the rivers and lakes USGS maps there.
+    parts = shapely.get_parts(beyond)
+    beyond = parts[(shapely.area(parts) > 1e9) | shapely.intersects(parts, around_island)]
+    return shapely.union_all([sea, *holes[is_sliver], *beyond]).intersection(area)
 
-    # Small pieces draw much faster than one huge polygon.
-    return split(sea, (WEST, NORTH - SPAN, WEST + SPAN, NORTH))
+
+def tidal_rivers(sea, rivers):
+    """The arms of the sea that are less than 2 km wide and lead to a river.
+
+    USGS counts rivers as sea as far up as the tide goes, which on the Kuskokwim is past Bethel.
+    """
+    # Shrinking the sea by 1 km and growing it back loses the narrow parts.
+    core = shapely.buffer(shapely.simplify(sea, 60), -1000, quad_segs=4)
+    narrow = shapely.get_parts(sea.difference(shapely.buffer(core, 1080, quad_segs=4)))
+    touching = shapely.STRtree(rivers).query(narrow, 'intersects')[0]
+    return list(narrow[np.unique(touching)])
 
 
 def water():
     """The sea, lakes of at least 0.25 km², and rivers wide enough to have banks."""
+    sea = ocean()
+    rivers = hydrography('rivers', 9, 'FTYPE=460', batch_size=400)
+    tidal = tidal_rivers(sea, rivers)
+    sea = sea.difference(shapely.union_all(tidal))
     parts = {
-        'sea': ocean(),
+        # Small pieces draw much faster than one huge polygon.
+        'sea': split(sea, (WEST, NORTH - SPAN, WEST + SPAN, NORTH)),
         'lake': hydrography('lakes', 12, 'FTYPE=390 AND AREASQKM>=0.25', batch_size=1000),
-        'river': hydrography('rivers', 9, 'FTYPE=460', batch_size=400),
+        'river': rivers + tidal,
     }
     polygons = gpd.GeoDataFrame(
         [(kind, polygon.area / 1e6, polygon) for kind, part in parts.items() for polygon in part],
